@@ -18,6 +18,9 @@ The project focuses on combining an attractive user interface with practical fro
 
 ![VYBEE Homepage](screenshots/homepage.png)
 
+### Explore Events
+![VYBEE Events Page](screenshots/events.png)
+
 ---
 
 ## 📌 Table of Contents

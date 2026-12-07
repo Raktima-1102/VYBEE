@@ -1,0 +1,476 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login / Sign Up | VYBEE</title>
+    <meta name="description" content="Log in or create your VYBEE account to discover and book amazing events.">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            font-family: "Inter", sans-serif;
+            background:
+                radial-gradient(circle at 15% 15%, rgba(139, 92, 246, 0.18), transparent 35%),
+                radial-gradient(circle at 85% 85%, rgba(168, 85, 247, 0.13), transparent 35%),
+                #090914;
+            color: #ffffff;
+        }
+
+        .auth-navbar {
+            width: 100%;
+            padding: 24px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .auth-logo {
+            color: #ffffff;
+            font-size: 30px;
+            font-weight: 900;
+            text-decoration: none;
+            letter-spacing: -1.5px;
+        }
+
+        .auth-logo span {
+            color: #a78bfa;
+        }
+
+        .home-link {
+            color: #c4b5fd;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .home-link:hover {
+            color: #ffffff;
+        }
+
+        .auth-wrapper {
+            min-height: calc(100vh - 85px);
+            padding: 30px 20px 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 470px;
+            padding: 42px;
+            background: rgba(22, 22, 42, 0.94);
+            border: 1px solid rgba(167, 139, 250, 0.2);
+            border-radius: 24px;
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.35);
+        }
+
+        .auth-icon {
+            width: 58px;
+            height: 58px;
+            display: grid;
+            place-items: center;
+            margin: 0 auto 20px;
+            border-radius: 18px;
+            background: rgba(139, 92, 246, 0.17);
+            color: #c4b5fd;
+            font-size: 28px;
+        }
+
+        .auth-heading {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .auth-heading .eyebrow {
+            color: #a78bfa;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .auth-heading h1 {
+            margin: 12px 0 10px;
+            font-size: 32px;
+            font-weight: 900;
+            letter-spacing: -1px;
+        }
+
+        .auth-heading h1 span {
+            color: #a78bfa;
+        }
+
+        .auth-heading p {
+            color: #a1a1b5;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .auth-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            padding: 6px;
+            margin-bottom: 27px;
+            background: #101020;
+            border-radius: 12px;
+        }
+
+        .auth-tab {
+            border: none;
+            padding: 13px;
+            border-radius: 9px;
+            background: transparent;
+            color: #a1a1b5;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .auth-tab.active {
+            color: #ffffff;
+            background: linear-gradient(135deg, #7c3aed, #9333ea);
+            box-shadow: 0 5px 18px rgba(124, 58, 237, 0.25);
+        }
+
+        .auth-form {
+            display: none;
+        }
+
+        .auth-form.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-group {
+            margin-bottom: 19px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 9px;
+            color: #e5e7eb;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 15px 16px;
+            border: 1px solid #34344c;
+            border-radius: 11px;
+            outline: none;
+            background: #101020;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 14px;
+            transition: 0.25s;
+        }
+
+        .form-group input::placeholder {
+            color: #74748c;
+        }
+
+        .form-group input:focus {
+            border-color: #a78bfa;
+            box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.12);
+        }
+
+        .auth-submit {
+            width: 100%;
+            padding: 16px;
+            margin-top: 5px;
+            border: none;
+            border-radius: 11px;
+            background: linear-gradient(135deg, #7c3aed, #9333ea);
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .auth-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(124, 58, 237, 0.3);
+        }
+
+        .auth-submit:active {
+            transform: translateY(0);
+        }
+
+        .form-message {
+            display: none;
+            margin: 0 0 18px;
+            padding: 12px 14px;
+            border-radius: 9px;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .form-message.error {
+            display: block;
+            color: #fecaca;
+            background: rgba(239, 68, 68, 0.12);
+            border: 1px solid rgba(239, 68, 68, 0.25);
+        }
+
+        .form-message.success {
+            display: block;
+            color: #bbf7d0;
+            background: rgba(34, 197, 94, 0.12);
+            border: 1px solid rgba(34, 197, 94, 0.25);
+        }
+
+        .auth-note {
+            margin-top: 25px;
+            color: #85859b;
+            font-size: 11px;
+            line-height: 1.7;
+            text-align: center;
+        }
+
+        .auth-footer {
+            margin-top: 22px;
+            color: #a1a1b5;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .auth-footer a {
+            color: #c4b5fd;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .auth-footer a:hover {
+            color: #ffffff;
+        }
+
+        @media (max-width: 520px) {
+            .auth-card {
+                padding: 28px 22px;
+            }
+
+            .auth-heading h1 {
+                font-size: 27px;
+            }
+
+            .auth-navbar {
+                padding: 20px 6%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="auth-navbar">
+        <a href="index.html" class="auth-logo">VYBEE<span>.</span></a>
+        <a href="index.html" class="home-link">← Back to Home</a>
+    </header>
+
+    <main class="auth-wrapper">
+
+        <section class="auth-card">
+
+            <div class="auth-icon">✦</div>
+
+            <div class="auth-heading">
+                <span class="eyebrow">DISCOVER. CONNECT. EXPERIENCE.</span>
+                <h1>Welcome to <span>VYBEE.</span></h1>
+                <p>Your next unforgettable experience is just a step away.</p>
+            </div>
+
+            <div class="auth-tabs">
+                <button type="button" class="auth-tab active" id="loginTab">
+                    Log In
+                </button>
+
+                <button type="button" class="auth-tab" id="signupTab">
+                    Sign Up
+                </button>
+            </div>
+
+
+            <!-- LOGIN FORM -->
+
+            <form id="loginForm" class="auth-form active">
+
+                <div class="form-group">
+                    <label for="loginEmail">Email Address</label>
+                    <input
+                        type="email"
+                        id="loginEmail"
+                        name="email"
+                        placeholder="you@example.com"
+                        autocomplete="email"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input
+                        type="password"
+                        id="loginPassword"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required>
+                </div>
+
+                <p id="loginMessage" class="form-message" role="status" aria-live="polite"></p>
+
+                <button type="submit" class="auth-submit">
+                    Login to VYBEE →
+                </button>
+
+                <p class="auth-footer">
+                    Don't have an account?
+                    <a href="#" id="switchToSignup">Create one</a>
+                </p>
+
+            </form>
+
+
+            <!-- SIGN UP FORM -->
+
+            <form id="signupForm" class="auth-form">
+
+                <div class="form-group">
+                    <label for="signupName">Full Name</label>
+                    <input
+                        type="text"
+                        id="signupName"
+                        name="name"
+                        placeholder="Enter your full name"
+                        autocomplete="name"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="signupEmail">Email Address</label>
+                    <input
+                        type="email"
+                        id="signupEmail"
+                        name="email"
+                        placeholder="you@example.com"
+                        autocomplete="email"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="signupPassword">Create Password</label>
+                    <input
+                        type="password"
+                        id="signupPassword"
+                        name="password"
+                        placeholder="At least 6 characters"
+                        minlength="6"
+                        autocomplete="new-password"
+                        required>
+                </div>
+
+                <p id="signupMessage" class="form-message" role="status" aria-live="polite"></p>
+
+                <button type="submit" class="auth-submit">
+                    Create My Account →
+                </button>
+
+                <p class="auth-footer">
+                    Already have an account?
+                    <a href="#" id="switchToLogin">Log in</a>
+                </p>
+
+            </form>
+
+
+            <p class="auth-note">
+                By continuing, you agree to use VYBEE's demo event booking platform.
+                This is a frontend demonstration and does not process real payments.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- Load the main JavaScript file -->
+    <script src="js/main.js"></script>
+
+    <!-- Login and Sign Up tab switching -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const loginTab = document.getElementById("loginTab");
+            const signupTab = document.getElementById("signupTab");
+
+            const loginForm = document.getElementById("loginForm");
+            const signupForm = document.getElementById("signupForm");
+
+            const switchToSignup = document.getElementById("switchToSignup");
+            const switchToLogin = document.getElementById("switchToLogin");
+
+            function showLogin() {
+                loginTab.classList.add("active");
+                signupTab.classList.remove("active");
+
+                loginForm.classList.add("active");
+                signupForm.classList.remove("active");
+            }
+
+            function showSignup() {
+                signupTab.classList.add("active");
+                loginTab.classList.remove("active");
+
+                signupForm.classList.add("active");
+                loginForm.classList.remove("active");
+            }
+
+            loginTab.addEventListener("click", showLogin);
+            signupTab.addEventListener("click", showSignup);
+
+            switchToSignup.addEventListener("click", function (event) {
+                event.preventDefault();
+                showSignup();
+            });
+
+            switchToLogin.addEventListener("click", function (event) {
+                event.preventDefault();
+                showLogin();
+            });
+
+        });
+    </script>
+
+</body>
+</html>

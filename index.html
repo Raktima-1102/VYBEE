@@ -1,0 +1,622 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>VYBEE | Discover. Connect. Experience.</title>
+    <meta name="description" content="Discover amazing concerts, technology events, art exhibitions and experiences with VYBEE.">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        .wishlist-nav-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .wishlist-count {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 21px;
+            height: 21px;
+            padding: 0 6px;
+            border-radius: 50px;
+            background: linear-gradient(135deg, #8b5cf6, #c084fc);
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .wishlist-count:empty {
+            display: none;
+        }
+
+        .nav-dashboard-link {
+            color: #c084fc;
+            font-weight: 700;
+        }
+
+        .nav-account-link {
+            white-space: nowrap;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+
+        <a href="index.html" class="logo">VYBEE<span>.</span></a>
+
+        <button
+            class="menu-toggle"
+            id="menuToggle"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded="false">
+            ☰
+        </button>
+
+        <nav class="nav-links" id="navLinks">
+
+            <a href="index.html" class="active">Home</a>
+            <a href="events.html">Explore Events</a>
+            <a href="#categories">Categories</a>
+            <a href="#upcoming">Upcoming</a>
+
+            <a href="wishlist.html" class="wishlist-nav-link">
+                ♡ Wishlist
+                <span class="wishlist-count" id="wishlistCount">0</span>
+            </a>
+
+            <!-- Visible only when logged in -->
+            <a
+                href="dashboard.html"
+                class="nav-dashboard-link"
+                id="dashboardNavLink"
+                data-dashboard-link
+                hidden>
+                ✨ Dashboard
+            </a>
+
+        </nav>
+
+        <div class="nav-actions">
+
+            <!-- Existing main.js updates this link to Login or Logout -->
+            <a
+                href="login.html"
+                class="login-btn"
+                data-auth-link>
+                Log In
+            </a>
+
+            <!-- Existing main.js updates this text to the user's name -->
+            <a
+                href="profile.html"
+                class="nav-account-link"
+                data-user-name>
+                My Account
+            </a>
+
+            <a href="events.html" class="nav-cta">
+                Find Events <span>↗</span>
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <!-- Hero -->
+        <section class="hero hero-upgraded">
+
+            <div class="hero-content">
+
+                <span class="hero-tag">
+                    <span class="live-dot"></span>
+                    YOUR CITY. YOUR PEOPLE. YOUR MOMENTS.
+                </span>
+
+                <h1>
+                    Make Every<br>
+                    Moment <span>Count.</span>
+                </h1>
+
+                <p>
+                    From unforgettable concerts to inspiring experiences,
+                    discover events that bring people together.
+                    Your next favourite memory starts here.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="events.html" class="primary-btn">
+                        Explore Events <span>→</span>
+                    </a>
+
+                    <a href="#categories" class="secondary-btn">
+                        Discover Categories
+                    </a>
+
+                </div>
+
+                <div class="hero-stats">
+
+                    <div>
+                        <h3>500<span>+</span></h3>
+                        <p>Events to explore</p>
+                    </div>
+
+                    <div>
+                        <h3>10K<span>+</span></h3>
+                        <p>Happy attendees</p>
+                    </div>
+
+                    <div>
+                        <h3>50<span>+</span></h3>
+                        <p>Event organizers</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="hero-image hero-image-upgraded">
+
+                <img
+                    src="https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=1200"
+                    alt="Crowd enjoying a live music concert">
+
+                <div class="hero-image-overlay"></div>
+
+                <div class="hero-floating-card">
+
+                    <span class="floating-icon">✦</span>
+
+                    <div>
+                        <strong>Find your next experience</strong>
+                        <p>Something exciting is waiting for you.</p>
+                    </div>
+
+                </div>
+
+                <div class="hero-image-label">
+                    <span>✦</span> LIVE THE MOMENT
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Categories -->
+        <section class="categories section-container" id="categories">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-label">EXPLORE YOUR INTERESTS</span>
+                    <h2>Find Your <span>Vibe.</span></h2>
+
+                    <p class="section-description">
+                        Whatever you're into, there's an experience for you.
+                    </p>
+                </div>
+
+                <a href="events.html" class="view-all">Explore All →</a>
+
+            </div>
+
+            <div class="category-grid category-grid-upgraded">
+
+                <a href="events.html?category=Music" class="category-card">
+                    <span>🎵</span>
+                    <h3>Music</h3>
+                    <p>Concerts and festivals</p>
+                    <span class="category-arrow">↗</span>
+                </a>
+
+                <a href="events.html?category=Technology" class="category-card">
+                    <span>💻</span>
+                    <h3>Technology</h3>
+                    <p>Tech and innovation</p>
+                    <span class="category-arrow">↗</span>
+                </a>
+
+                <a href="events.html?category=Arts%20%26%20Culture" class="category-card">
+                    <span>🎨</span>
+                    <h3>Arts & Culture</h3>
+                    <p>Creativity and expression</p>
+                    <span class="category-arrow">↗</span>
+                </a>
+
+                <a href="events.html?category=Food" class="category-card">
+                    <span>🍔</span>
+                    <h3>Food</h3>
+                    <p>Food and experiences</p>
+                    <span class="category-arrow">↗</span>
+                </a>
+
+                <a href="events.html?category=Business" class="category-card">
+                    <span>💼</span>
+                    <h3>Business</h3>
+                    <p>Networking and growth</p>
+                    <span class="category-arrow">↗</span>
+                </a>
+
+                <a href="events.html?category=Sports" class="category-card">
+                    <span>🏃</span>
+                    <h3>Sports</h3>
+                    <p>Fitness and adventure</p>
+                    <span class="category-arrow">↗</span>
+                </a>
+
+                <a href="events.html?category=Workshops" class="category-card">
+                    <span>📸</span>
+                    <h3>Workshops</h3>
+                    <p>Learn something new</p>
+                    <span class="category-arrow">↗</span>
+                </a>
+
+                <a href="events.html?category=Lifestyle" class="category-card">
+                    <span>🌿</span>
+                    <h3>Lifestyle</h3>
+                    <p>Wellness and experiences</p>
+                    <span class="category-arrow">↗</span>
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- Trending Events -->
+        <section class="events section-container upgraded-events" id="events">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-label">THE CROWD LOVES THESE</span>
+                    <h2>Trending <span>Events.</span></h2>
+
+                    <p class="section-description">
+                        Experiences everyone is talking about.
+                    </p>
+                </div>
+
+                <a href="events.html" class="view-all">View All Events →</a>
+
+            </div>
+
+            <div class="event-grid" id="featured-events">
+                <!-- Event cards generated by JavaScript -->
+            </div>
+
+        </section>
+
+
+        <!-- Upcoming Events -->
+        <section class="events section-container upcoming-section" id="upcoming">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-label">SAVE THE DATE</span>
+                    <h2>Coming <span>Soon.</span></h2>
+
+                    <p class="section-description">
+                        Plan ahead for experiences worth looking forward to.
+                    </p>
+                </div>
+
+                <a href="events.html" class="view-all">See All Events →</a>
+
+            </div>
+
+            <div class="event-grid" id="upcoming-events">
+                <!-- Event cards generated by JavaScript -->
+            </div>
+
+        </section>
+
+
+        <!-- About Section -->
+        <section class="section-container" id="about">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">ABOUT VYBEE</span>
+                    <h2>Experiences That <span>Bring Us Together.</span></h2>
+                </div>
+            </div>
+
+            <p class="section-description">
+                VYBEE is an event discovery and booking platform designed
+                to help people find exciting experiences, explore their
+                interests and create unforgettable memories.
+                From live concerts to creative workshops, discover
+                something worth stepping out for.
+            </p>
+
+        </section>
+
+
+        <!-- Call to Action -->
+        <section class="cta-section">
+
+            <div>
+                <span class="section-label">YOUR NEXT STORY STARTS HERE</span>
+
+                <h2>
+                    Don't Just Hear About It.<br>
+                    <span>Be There.</span>
+                </h2>
+
+                <p>
+                    Find experiences, meet your people and make memories.
+                </p>
+            </div>
+
+            <a href="events.html" class="primary-btn">
+                Find Your Next Event →
+            </a>
+
+        </section>
+
+
+        <!-- Contact Section -->
+        <section class="section-container" id="contact">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">GET IN TOUCH</span>
+                    <h2>Let's <span>Connect.</span></h2>
+
+                    <p class="section-description">
+                        Have a question or need help? We'd love to hear from you.
+                    </p>
+                </div>
+            </div>
+
+            <p class="section-description">
+                Email: support@vybee.example
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer footer-upgraded">
+
+        <div class="footer-main">
+
+            <div class="footer-brand">
+
+                <a href="index.html" class="logo">VYBEE<span>.</span></a>
+
+                <p>
+                    Discover. Connect. Experience.<br>
+                    Making every moment worth remembering.
+                </p>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h4>Explore</h4>
+
+                <a href="index.html">Home</a>
+                <a href="events.html">All Events</a>
+                <a href="#categories">Categories</a>
+                <a href="#upcoming">Upcoming Events</a>
+                <a href="wishlist.html">My Wishlist</a>
+                <a href="dashboard.html">My Dashboard</a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h4>Discover VYBEE</h4>
+
+                <a href="#about">About Us</a>
+                <a href="#contact">Contact Us</a>
+                <a href="#contact">Help Centre</a>
+                <a href="#contact">FAQs</a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h4>My Account</h4>
+
+                <a href="login.html">Log In / Sign Up</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="profile.html">My Profile</a>
+                <a href="bookings.html">My Bookings</a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h4>Follow Along</h4>
+
+                <a href="#" aria-label="Instagram">Instagram ↗</a>
+                <a href="#" aria-label="LinkedIn">LinkedIn ↗</a>
+                <a href="#" aria-label="Facebook">Facebook ↗</a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>© 2026 VYBEE. All rights reserved.</p>
+
+            <p>Made for moments that matter <span>♥</span></p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- Main JavaScript -->
+    <script src="js/main.js"></script>
+
+
+    <!-- Wishlist Counter -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const wishlistCount = document.getElementById("wishlistCount");
+
+            function updateWishlistCounter() {
+
+                if (!wishlistCount) return;
+
+                let wishlist = [];
+
+                try {
+                    wishlist = JSON.parse(
+                        localStorage.getItem("vybeeWishlist") || "[]"
+                    );
+                } catch (error) {
+                    wishlist = [];
+                }
+
+                wishlistCount.textContent = wishlist.length;
+
+                wishlistCount.style.display =
+                    wishlist.length > 0 ? "inline-flex" : "none";
+            }
+
+            updateWishlistCounter();
+
+            document.addEventListener("click", function (event) {
+
+                if (event.target.closest("[data-wishlist]")) {
+                    setTimeout(updateWishlistCounter, 50);
+                }
+
+            });
+
+            window.addEventListener("pageshow", updateWishlistCounter);
+
+            window.addEventListener("storage", function (event) {
+                if (event.key === "vybeeWishlist") {
+                    updateWishlistCounter();
+                }
+            });
+
+        });
+    </script>
+
+
+    <!-- Login State and Dashboard Navigation -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const dashboardLink = document.getElementById("dashboardNavLink");
+            const accountLink = document.querySelector("[data-user-name]");
+
+            function updateDashboardNavigation() {
+
+                let currentUser = null;
+
+                try {
+                    currentUser = JSON.parse(
+                        localStorage.getItem("vybeeCurrentUser")
+                    );
+                } catch (error) {
+                    currentUser = null;
+                }
+
+                const isLoggedIn = Boolean(currentUser);
+
+                if (dashboardLink) {
+                    dashboardLink.hidden = !isLoggedIn;
+                }
+
+                if (accountLink) {
+                    accountLink.hidden = !isLoggedIn;
+                }
+
+            }
+
+            updateDashboardNavigation();
+
+            window.addEventListener("pageshow", updateDashboardNavigation);
+
+            window.addEventListener("storage", function (event) {
+                if (event.key === "vybeeCurrentUser") {
+                    updateDashboardNavigation();
+                }
+            });
+
+        });
+    </script>
+
+
+    <!-- Mobile Navigation -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const menuToggle = document.getElementById("menuToggle");
+            const navLinks = document.getElementById("navLinks");
+
+            if (menuToggle && navLinks) {
+
+                menuToggle.addEventListener("click", function () {
+
+                    navLinks.classList.toggle("active");
+
+                    const isOpen = navLinks.classList.contains("active");
+
+                    menuToggle.setAttribute("aria-expanded", isOpen);
+                    menuToggle.textContent = isOpen ? "✕" : "☰";
+
+                });
+
+                navLinks.querySelectorAll("a").forEach(function (link) {
+
+                    link.addEventListener("click", function () {
+
+                        navLinks.classList.remove("active");
+
+                        menuToggle.setAttribute("aria-expanded", "false");
+                        menuToggle.textContent = "☰";
+
+                    });
+
+                });
+
+            }
+
+        });
+    </script>
+
+</body>
+</html>

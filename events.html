@@ -1,0 +1,383 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Explore Events | VYBEE</title>
+    <meta name="description" content="Explore concerts, workshops, technology events and unforgettable experiences with VYBEE.">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        .wishlist-nav-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .wishlist-count {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 21px;
+            height: 21px;
+            padding: 0 6px;
+            border-radius: 50px;
+            background: linear-gradient(135deg, #8b5cf6, #c084fc);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .nav-dashboard-link {
+            color: #c084fc;
+            font-weight: 700;
+        }
+
+        .nav-account-link {
+            white-space: nowrap;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        .event-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin: 30px 0 18px;
+        }
+
+        .event-toolbar input,
+        .event-toolbar select {
+            flex: 1;
+            min-width: 180px;
+            padding: 14px 16px;
+            border: 1px solid #39334d;
+            border-radius: 10px;
+            background: #151323;
+            color: #fff;
+            font-family: inherit;
+            outline: none;
+        }
+
+        .event-toolbar input:focus,
+        .event-toolbar select:focus {
+            border-color: #a855f7;
+        }
+
+        .event-toolbar select option {
+            background: #151323;
+            color: #fff;
+        }
+
+        .event-count {
+            color: #aaa7bd;
+            margin: 12px 0 20px;
+        }
+
+        .no-events {
+            text-align: center;
+            padding: 45px 15px;
+            color: #aaa7bd;
+        }
+
+        .explore-heading {
+            padding-top: 35px;
+        }
+
+        @media (max-width: 768px) {
+            .event-toolbar {
+                flex-direction: column;
+            }
+
+            .event-toolbar input,
+            .event-toolbar select {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="navbar">
+
+        <a href="index.html" class="logo">VYBEE<span>.</span></a>
+
+        <button
+            class="menu-toggle"
+            id="menuToggle"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded="false">
+            ☰
+        </button>
+
+        <nav class="nav-links" id="navLinks">
+
+            <a href="index.html">Home</a>
+            <a href="events.html" class="active">Explore Events</a>
+            <a href="index.html#categories">Categories</a>
+            <a href="index.html#upcoming">Upcoming</a>
+
+            <a href="wishlist.html" class="wishlist-nav-link">
+                ♡ Wishlist
+                <span class="wishlist-count" id="wishlistCount">0</span>
+            </a>
+
+            <a
+                href="dashboard.html"
+                class="nav-dashboard-link"
+                data-dashboard-link
+                hidden>
+                ✨ Dashboard
+            </a>
+
+        </nav>
+
+        <div class="nav-actions">
+
+            <a
+                href="login.html"
+                class="login-btn"
+                data-auth-link>
+                Log In
+            </a>
+
+            <a
+                href="profile.html"
+                class="nav-account-link"
+                data-user-name
+                hidden>
+                My Account
+            </a>
+
+            <a href="events.html" class="nav-cta">
+                Find Events <span>↗</span>
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="section-container">
+
+        <div class="explore-heading">
+
+            <span class="section-label">DISCOVER SOMETHING NEW</span>
+
+            <h1>Explore <span>Events.</span></h1>
+
+            <p>Find experiences worth remembering.</p>
+
+        </div>
+
+
+        <!-- SEARCH AND FILTERS -->
+        <div class="event-toolbar">
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="🔍 Search events..."
+                aria-label="Search events"
+            >
+
+            <select id="categoryFilter" aria-label="Filter by category">
+
+                <option value="all">All Categories</option>
+                <option value="music">Music</option>
+                <option value="technology">Technology</option>
+                <option value="arts & culture">Arts & Culture</option>
+                <option value="food">Food</option>
+                <option value="business">Business</option>
+                <option value="sports">Sports</option>
+                <option value="workshops">Workshops</option>
+                <option value="lifestyle">Lifestyle</option>
+
+            </select>
+
+            <select id="sortFilter" aria-label="Sort events">
+
+                <option value="default">Sort: Recommended</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
+                <option value="name">Name: A to Z</option>
+
+            </select>
+
+        </div>
+
+
+        <p id="eventCount" class="event-count"></p>
+
+
+        <!-- EVENT CARDS -->
+        <div class="event-grid" id="all-events"></div>
+
+
+        <!-- EMPTY STATE -->
+        <p id="noEvents" class="no-events" hidden>
+            No events found. Try another search or category. 💜
+        </p>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer footer-upgraded">
+
+        <div class="footer-main">
+
+            <div class="footer-brand">
+
+                <a href="index.html" class="logo">VYBEE<span>.</span></a>
+
+                <p>
+                    Discover. Connect. Experience.<br>
+                    Making every moment worth remembering.
+                </p>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h4>Explore</h4>
+
+                <a href="index.html">Home</a>
+                <a href="events.html">All Events</a>
+                <a href="index.html#categories">Categories</a>
+                <a href="wishlist.html">My Wishlist</a>
+                <a href="dashboard.html">Dashboard</a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h4>My Account</h4>
+
+                <a href="login.html">Log In / Sign Up</a>
+                <a href="profile.html">My Profile</a>
+                <a href="bookings.html">My Bookings</a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h4>Discover VYBEE</h4>
+
+                <a href="index.html#about">About Us</a>
+                <a href="index.html#contact">Contact Us</a>
+                <a href="index.html#contact">Help Centre</a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>© 2026 VYBEE. All rights reserved.</p>
+
+            <p>Made for moments that matter <span>♥</span></p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- MAIN JAVASCRIPT -->
+    <script src="js/main.js"></script>
+
+    <!-- GLOBAL WISHLIST COUNTER -->
+    <script src="js/wishlist-counter.js"></script>
+
+
+    <!-- DASHBOARD NAVIGATION -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            let currentUser = null;
+
+            try {
+                currentUser = JSON.parse(
+                    localStorage.getItem("vybeeCurrentUser")
+                );
+            } catch (error) {
+                currentUser = null;
+            }
+
+            const isLoggedIn = Boolean(currentUser);
+
+            const dashboardLink =
+                document.querySelector("[data-dashboard-link]");
+
+            const accountLink =
+                document.querySelector("[data-user-name]");
+
+            if (dashboardLink) {
+                dashboardLink.hidden = !isLoggedIn;
+            }
+
+            if (accountLink) {
+                accountLink.hidden = !isLoggedIn;
+            }
+
+        });
+    </script>
+
+
+    <!-- MOBILE NAVIGATION -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const menuToggle = document.getElementById("menuToggle");
+            const navLinks = document.getElementById("navLinks");
+
+            if (menuToggle && navLinks) {
+
+                menuToggle.addEventListener("click", function () {
+
+                    navLinks.classList.toggle("active");
+
+                    const isOpen = navLinks.classList.contains("active");
+
+                    menuToggle.setAttribute("aria-expanded", isOpen);
+                    menuToggle.textContent = isOpen ? "✕" : "☰";
+
+                });
+
+                navLinks.querySelectorAll("a").forEach(function (link) {
+
+                    link.addEventListener("click", function () {
+
+                        navLinks.classList.remove("active");
+
+                        menuToggle.setAttribute("aria-expanded", "false");
+                        menuToggle.textContent = "☰";
+
+                    });
+
+                });
+
+            }
+
+        });
+    </script>
+
+</body>
+</html>

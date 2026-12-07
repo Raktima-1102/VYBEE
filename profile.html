@@ -1,0 +1,746 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | VYBEE</title>
+    <meta name="description" content="Manage your VYBEE profile, personal information, wishlist and event bookings.">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        .profile-page {
+            min-height: 80vh;
+            padding: 55px 7%;
+        }
+
+        .profile-heading {
+            margin-bottom: 30px;
+        }
+
+        .profile-heading h1 {
+            font-size: 36px;
+            margin: 10px 0;
+        }
+
+        .profile-heading h1 span {
+            color: #a78bfa;
+        }
+
+        .profile-heading p {
+            color: #aaa4bd;
+        }
+
+        .profile-layout {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .profile-sidebar,
+        .profile-card {
+            background: #151322;
+            border: 1px solid rgba(255,255,255,.1);
+            border-radius: 18px;
+            padding: 28px;
+        }
+
+        .profile-avatar {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            margin: 0 auto 18px;
+            background: linear-gradient(135deg, #8b5cf6, #c084fc);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 36px;
+            font-weight: 800;
+            box-shadow: 0 8px 30px rgba(139,92,246,.25);
+        }
+
+        .profile-sidebar {
+            text-align: center;
+        }
+
+        .profile-sidebar h2 {
+            font-size: 20px;
+            margin-bottom: 6px;
+            overflow-wrap: anywhere;
+        }
+
+        .profile-sidebar p {
+            color: #aaa4bd;
+            font-size: 13px;
+            overflow-wrap: anywhere;
+        }
+
+        .profile-badge {
+            display: inline-block;
+            margin-top: 14px;
+            padding: 7px 13px;
+            border-radius: 50px;
+            background: rgba(139,92,246,.15);
+            color: #c4b5fd;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .profile-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        .profile-stat {
+            background: #211d32;
+            padding: 15px 8px;
+            border-radius: 12px;
+        }
+
+        .profile-stat strong {
+            display: block;
+            color: #c4b5fd;
+            font-size: 23px;
+            margin-bottom: 5px;
+        }
+
+        .profile-stat span {
+            color: #aaa4bd;
+            font-size: 11px;
+        }
+
+        .profile-menu {
+            margin-top: 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            text-align: left;
+        }
+
+        .profile-menu a {
+            padding: 12px;
+            border-radius: 9px;
+            color: #d8d2e8;
+            text-decoration: none;
+            transition: .2s;
+        }
+
+        .profile-menu a:hover,
+        .profile-menu a.active {
+            background: rgba(139,92,246,.18);
+            color: #c4b5fd;
+            transform: translateX(3px);
+        }
+
+        .profile-card h2 {
+            font-size: 23px;
+            margin-bottom: 8px;
+        }
+
+        .profile-card > p {
+            color: #aaa4bd;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        .profile-form label {
+            display: block;
+            margin: 18px 0 8px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .profile-form input {
+            width: 100%;
+            padding: 14px;
+            background: #211d32;
+            color: white;
+            border: 1px solid #39334e;
+            border-radius: 10px;
+            outline: none;
+            font-family: inherit;
+            box-sizing: border-box;
+        }
+
+        .profile-form input:focus {
+            border-color: #a78bfa;
+            box-shadow: 0 0 0 3px rgba(167,139,250,.1);
+        }
+
+        .profile-form input:disabled {
+            opacity: .7;
+            cursor: not-allowed;
+        }
+
+        .profile-save {
+            margin-top: 25px;
+            padding: 14px 25px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(120deg, #8b5cf6, #c084fc);
+            color: white;
+            font-weight: 800;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .profile-save:hover {
+            opacity: .9;
+            transform: translateY(-2px);
+        }
+
+        .profile-message {
+            margin-top: 15px;
+            color: #c4b5fd;
+            font-size: 14px;
+        }
+
+        .profile-info {
+            margin-top: 25px;
+            padding: 15px;
+            background: rgba(139,92,246,.1);
+            border-radius: 10px;
+            color: #c4b5fd;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .profile-quick-links {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .profile-quick-link {
+            display: block;
+            padding: 17px;
+            border: 1px solid rgba(255,255,255,.1);
+            border-radius: 12px;
+            background: #211d32;
+            color: #eee8ff;
+            text-decoration: none;
+            transition: .2s;
+        }
+
+        .profile-quick-link:hover {
+            border-color: #8b5cf6;
+            transform: translateY(-3px);
+        }
+
+        .profile-quick-link strong {
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .profile-quick-link span {
+            color: #aaa4bd;
+            font-size: 12px;
+        }
+
+        .wishlist-count {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 21px;
+            height: 21px;
+            padding: 0 6px;
+            border-radius: 50px;
+            background: #a855f7;
+            color: white;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        @media(max-width: 850px) {
+            .profile-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-sidebar {
+                max-width: none;
+            }
+        }
+
+        @media(max-width: 600px) {
+            .profile-page {
+                padding: 35px 5%;
+            }
+
+            .profile-heading h1 {
+                font-size: 29px;
+            }
+
+            .profile-sidebar,
+            .profile-card {
+                padding: 22px;
+            }
+
+            .profile-quick-links {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="navbar">
+
+        <a href="index.html" class="logo">VYBEE<span>.</span></a>
+
+        <button
+            class="menu-toggle"
+            id="menuToggle"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded="false">
+            ☰
+        </button>
+
+        <nav class="nav-links" id="navLinks">
+
+            <a href="index.html">Home</a>
+
+            <a href="events.html">Explore Events</a>
+
+            <a href="index.html#categories">Categories</a>
+
+            <a href="wishlist.html">
+                ♡ Wishlist
+                <span class="wishlist-count">0</span>
+            </a>
+
+            <a href="dashboard.html" data-dashboard-link hidden>
+                ✨ Dashboard
+            </a>
+
+        </nav>
+
+        <div class="nav-actions">
+
+            <a href="login.html" data-auth-link>
+                Log In
+            </a>
+
+            <a href="profile.html" data-user-name hidden>
+                My Account
+            </a>
+
+            <a href="events.html" class="nav-cta">
+                Find Events ↗
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- PROFILE CONTENT -->
+    <main class="profile-page">
+
+        <div class="profile-heading">
+
+            <span class="section-label">YOUR PERSONAL SPACE</span>
+
+            <h1>My <span>Profile.</span></h1>
+
+            <p>
+                Manage your personal information and account details.
+            </p>
+
+        </div>
+
+
+        <div class="profile-layout">
+
+            <!-- PROFILE SIDEBAR -->
+            <aside class="profile-sidebar">
+
+                <div class="profile-avatar" id="profileAvatar">
+                    U
+                </div>
+
+                <h2 id="profileDisplayName">VYBEE User</h2>
+
+                <p id="profileDisplayEmail">
+                    Welcome to VYBEE
+                </p>
+
+                <span class="profile-badge">
+                    ✨ VYBEE MEMBER
+                </span>
+
+
+                <!-- PROFILE STATISTICS -->
+                <div class="profile-stats">
+
+                    <div class="profile-stat">
+                        <strong id="profileWishlistCount">0</strong>
+                        <span>Wishlisted Events</span>
+                    </div>
+
+                    <div class="profile-stat">
+                        <strong id="profileBookingCount">0</strong>
+                        <span>Bookings</span>
+                    </div>
+
+                </div>
+
+
+                <!-- PROFILE MENU -->
+                <div class="profile-menu">
+
+                    <a href="profile.html" class="active">
+                        👤 My Profile
+                    </a>
+
+                    <a href="wishlist.html">
+                        ♡ My Wishlist
+                    </a>
+
+                    <a href="bookings.html">
+                        🎟 My Bookings
+                    </a>
+
+                    <a href="events.html">
+                        ✦ Explore Events
+                    </a>
+
+                    <a href="login.html">
+                        ↪ Login / Account
+                    </a>
+
+                </div>
+
+            </aside>
+
+
+            <!-- PROFILE FORM -->
+            <section>
+
+                <div class="profile-card">
+
+                    <h2>Personal Information</h2>
+
+                    <p>
+                        Update your details to keep your VYBEE account up to date.
+                    </p>
+
+                    <form id="profileForm" class="profile-form">
+
+                        <label for="profileName">Full Name</label>
+
+                        <input
+                            type="text"
+                            id="profileName"
+                            placeholder="Enter your full name"
+                            required
+                        >
+
+
+                        <label for="profileEmail">Email Address</label>
+
+                        <input
+                            type="email"
+                            id="profileEmail"
+                            placeholder="Your registered email address"
+                            disabled
+                        >
+
+
+                        <label for="profilePhone">Phone Number</label>
+
+                        <input
+                            type="tel"
+                            id="profilePhone"
+                            placeholder="Enter your phone number"
+                        >
+
+
+                        <button type="submit" class="profile-save">
+                            Save Changes →
+                        </button>
+
+                        <p id="profileMessage" class="profile-message"></p>
+
+                    </form>
+
+
+                    <div class="profile-info">
+                        ✨ Your profile information helps VYBEE keep your
+                        booking details organised. This demonstration stores
+                        information locally in your browser.
+                    </div>
+
+                </div>
+
+
+                <!-- QUICK LINKS -->
+                <div class="profile-quick-links">
+
+                    <a href="wishlist.html" class="profile-quick-link">
+                        <strong>♡ My Wishlist</strong>
+                        <span>View your saved events →</span>
+                    </a>
+
+                    <a href="bookings.html" class="profile-quick-link">
+                        <strong>🎟 My Bookings</strong>
+                        <span>View your tickets and reservations →</span>
+                    </a>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer footer-upgraded">
+
+        <div class="footer-main">
+
+            <div class="footer-brand">
+
+                <a href="index.html" class="logo">VYBEE<span>.</span></a>
+
+                <p>
+                    Discover. Connect. Experience.<br>
+                    Making every moment worth remembering.
+                </p>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h4>Explore</h4>
+
+                <a href="index.html">Home</a>
+                <a href="events.html">All Events</a>
+                <a href="index.html#categories">Categories</a>
+                <a href="dashboard.html">Dashboard</a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h4>My Account</h4>
+
+                <a href="profile.html">My Profile</a>
+                <a href="wishlist.html">My Wishlist</a>
+                <a href="bookings.html">My Bookings</a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h4>Discover VYBEE</h4>
+
+                <a href="index.html#about">About Us</a>
+                <a href="index.html#contact">Contact Us</a>
+                <a href="index.html#contact">Help Centre</a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>© 2026 VYBEE. All rights reserved.</p>
+
+            <p>Made for moments that matter ♥</p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- MAIN JAVASCRIPT -->
+    <script src="js/main.js"></script>
+
+    <!-- GLOBAL WISHLIST COUNTER -->
+    <script src="js/wishlist-counter.js"></script>
+
+
+    <!-- PROFILE DISPLAY AND STATISTICS -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const nameInput = document.getElementById("profileName");
+            const emailInput = document.getElementById("profileEmail");
+
+            const displayName = document.getElementById("profileDisplayName");
+            const displayEmail = document.getElementById("profileDisplayEmail");
+
+            const avatar = document.getElementById("profileAvatar");
+
+            const wishlistCountElement =
+                document.getElementById("profileWishlistCount");
+
+            const bookingCountElement =
+                document.getElementById("profileBookingCount");
+
+
+            function readStorage(key) {
+                try {
+                    return JSON.parse(localStorage.getItem(key) || "[]");
+                } catch (error) {
+                    return [];
+                }
+            }
+
+
+            function updateProfileDisplay() {
+
+                const name = nameInput.value.trim();
+
+                displayName.textContent = name || "VYBEE User";
+
+                displayEmail.textContent =
+                    emailInput.value || "Welcome to VYBEE";
+
+                avatar.textContent = name
+                    ? name.charAt(0).toUpperCase()
+                    : "U";
+
+            }
+
+
+            function updateProfileStatistics() {
+
+                const wishlist = readStorage("vybeeWishlist");
+                const bookings = readStorage("vybeeBookingHistory");
+
+                wishlistCountElement.textContent =
+                    Array.isArray(wishlist) ? wishlist.length : 0;
+
+                bookingCountElement.textContent =
+                    Array.isArray(bookings) ? bookings.length : 0;
+
+            }
+
+
+            nameInput.addEventListener("input", updateProfileDisplay);
+
+            emailInput.addEventListener("input", updateProfileDisplay);
+
+            updateProfileDisplay();
+
+            updateProfileStatistics();
+
+
+            window.addEventListener("storage", function (event) {
+
+                if (
+                    event.key === "vybeeWishlist" ||
+                    event.key === "vybeeBookingHistory"
+                ) {
+                    updateProfileStatistics();
+                }
+
+            });
+
+        });
+    </script>
+
+
+    <!-- DASHBOARD NAVIGATION -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            let currentUser = null;
+
+            try {
+                currentUser = JSON.parse(
+                    localStorage.getItem("vybeeCurrentUser")
+                );
+            } catch (error) {
+                currentUser = null;
+            }
+
+            const isLoggedIn = Boolean(currentUser);
+
+            const dashboardLink =
+                document.querySelector("[data-dashboard-link]");
+
+            const accountLink =
+                document.querySelector("[data-user-name]");
+
+            if (dashboardLink) {
+                dashboardLink.hidden = !isLoggedIn;
+            }
+
+            if (accountLink) {
+                accountLink.hidden = !isLoggedIn;
+            }
+
+        });
+    </script>
+
+
+    <!-- MOBILE NAVIGATION -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const menuToggle = document.getElementById("menuToggle");
+            const navLinks = document.getElementById("navLinks");
+
+            if (menuToggle && navLinks) {
+
+                menuToggle.addEventListener("click", function () {
+
+                    navLinks.classList.toggle("active");
+
+                    const isOpen =
+                        navLinks.classList.contains("active");
+
+                    menuToggle.setAttribute("aria-expanded", isOpen);
+
+                    menuToggle.textContent = isOpen ? "✕" : "☰";
+
+                });
+
+
+                navLinks.querySelectorAll("a").forEach(function (link) {
+
+                    link.addEventListener("click", function () {
+
+                        navLinks.classList.remove("active");
+
+                        menuToggle.setAttribute("aria-expanded", "false");
+
+                        menuToggle.textContent = "☰";
+
+                    });
+
+                });
+
+            }
+
+        });
+    </script>
+
+</body>
+</html>

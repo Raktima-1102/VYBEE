@@ -1,0 +1,378 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Wishlist | VYBEE</title>
+    <meta name="description" content="Keep track of your favourite events and experiences with your personal VYBEE wishlist.">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        .wishlist-page {
+            min-height: 75vh;
+            padding: 65px 7%;
+        }
+
+        .wishlist-heading {
+            margin-bottom: 35px;
+        }
+
+        .wishlist-heading h1 {
+            font-size: 38px;
+            margin-bottom: 10px;
+        }
+
+        .wishlist-heading h1 span {
+            color: #a78bfa;
+        }
+
+        .wishlist-heading p {
+            color: #aaa4bd;
+        }
+
+        .wishlist-empty {
+            text-align: center;
+            padding: 75px 20px;
+            border: 1px solid rgba(255,255,255,.1);
+            border-radius: 20px;
+            background: #151322;
+            grid-column: 1 / -1;
+        }
+
+        .wishlist-empty .empty-icon {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        .wishlist-empty h2 {
+            margin-bottom: 12px;
+        }
+
+        .wishlist-empty p {
+            color: #aaa4bd;
+            margin-bottom: 25px;
+        }
+
+        .wishlist-empty a {
+            display: inline-block;
+            padding: 13px 25px;
+            border-radius: 10px;
+            background: #8b5cf6;
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            transition: .2s;
+        }
+
+        .wishlist-empty a:hover {
+            background: #7c3aed;
+            transform: translateY(-2px);
+        }
+
+        #wishlistContainer {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        .wishlist-nav-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .wishlist-count {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 21px;
+            height: 21px;
+            padding: 0 6px;
+            border-radius: 50px;
+            background: linear-gradient(135deg, #8b5cf6, #c084fc);
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .nav-dashboard-link {
+            color: #c084fc;
+            font-weight: 700;
+        }
+
+        .nav-account-link {
+            white-space: nowrap;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        @media(max-width: 600px) {
+            .wishlist-page {
+                padding: 40px 5%;
+            }
+
+            .wishlist-heading h1 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="navbar">
+
+        <a href="index.html" class="logo">VYBEE<span>.</span></a>
+
+        <button
+            class="menu-toggle"
+            id="menuToggle"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded="false">
+            ☰
+        </button>
+
+        <nav class="nav-links" id="navLinks">
+
+            <a href="index.html">Home</a>
+
+            <a href="events.html">Explore Events</a>
+
+            <a href="index.html#categories">Categories</a>
+
+            <a href="wishlist.html" class="active wishlist-nav-link">
+                ♡ Wishlist
+                <span class="wishlist-count" id="wishlistCount">0</span>
+            </a>
+
+            <a
+                href="dashboard.html"
+                class="nav-dashboard-link"
+                data-dashboard-link
+                hidden>
+                ✨ Dashboard
+            </a>
+
+        </nav>
+
+        <div class="nav-actions">
+
+            <a
+                href="login.html"
+                class="login-btn"
+                data-auth-link>
+                Log In
+            </a>
+
+            <a
+                href="profile.html"
+                class="nav-account-link"
+                data-user-name
+                hidden>
+                My Account
+            </a>
+
+            <a href="events.html" class="nav-cta">
+                Find Events ↗
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- WISHLIST CONTENT -->
+    <main class="wishlist-page">
+
+        <div class="wishlist-heading">
+
+            <span class="section-label">YOUR PERSONAL COLLECTION</span>
+
+            <h1>My <span>Wishlist.</span> ♥</h1>
+
+            <p>
+                Keep track of the experiences you don't want to miss.
+            </p>
+
+        </div>
+
+
+        <div id="wishlistContainer">
+
+            <div class="wishlist-empty">
+
+                <div class="empty-icon">♡</div>
+
+                <h2>Your wishlist is waiting!</h2>
+
+                <p>
+                    Save your favourite events and find them here.
+                </p>
+
+                <a href="events.html">
+                    Explore Events →
+                </a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer footer-upgraded">
+
+        <div class="footer-main">
+
+            <div class="footer-brand">
+
+                <a href="index.html" class="logo">VYBEE<span>.</span></a>
+
+                <p>
+                    Discover. Connect. Experience.<br>
+                    Making every moment worth remembering.
+                </p>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h4>Explore</h4>
+
+                <a href="index.html">Home</a>
+                <a href="events.html">All Events</a>
+                <a href="index.html#categories">Categories</a>
+                <a href="dashboard.html">Dashboard</a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h4>My Account</h4>
+
+                <a href="login.html">Log In / Sign Up</a>
+                <a href="profile.html">My Profile</a>
+                <a href="bookings.html">My Bookings</a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h4>Discover VYBEE</h4>
+
+                <a href="index.html#about">About Us</a>
+                <a href="index.html#contact">Contact Us</a>
+                <a href="index.html#contact">Help Centre</a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>© 2026 VYBEE. All rights reserved.</p>
+
+            <p>Made for moments that matter ♥</p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- MAIN JAVASCRIPT -->
+    <script src="js/main.js"></script>
+
+    <!-- GLOBAL WISHLIST COUNTER -->
+    <script src="js/wishlist-counter.js"></script>
+
+
+    <!-- DASHBOARD NAVIGATION -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            let currentUser = null;
+
+            try {
+                currentUser = JSON.parse(
+                    localStorage.getItem("vybeeCurrentUser")
+                );
+            } catch (error) {
+                currentUser = null;
+            }
+
+            const isLoggedIn = Boolean(currentUser);
+
+            const dashboardLink =
+                document.querySelector("[data-dashboard-link]");
+
+            const accountLink =
+                document.querySelector("[data-user-name]");
+
+            if (dashboardLink) {
+                dashboardLink.hidden = !isLoggedIn;
+            }
+
+            if (accountLink) {
+                accountLink.hidden = !isLoggedIn;
+            }
+
+        });
+    </script>
+
+
+    <!-- MOBILE NAVIGATION -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const menuToggle = document.getElementById("menuToggle");
+            const navLinks = document.getElementById("navLinks");
+
+            if (menuToggle && navLinks) {
+
+                menuToggle.addEventListener("click", function () {
+
+                    navLinks.classList.toggle("active");
+
+                    const isOpen = navLinks.classList.contains("active");
+
+                    menuToggle.setAttribute("aria-expanded", isOpen);
+                    menuToggle.textContent = isOpen ? "✕" : "☰";
+
+                });
+
+                navLinks.querySelectorAll("a").forEach(function (link) {
+
+                    link.addEventListener("click", function () {
+
+                        navLinks.classList.remove("active");
+
+                        menuToggle.setAttribute("aria-expanded", "false");
+                        menuToggle.textContent = "☰";
+
+                    });
+
+                });
+
+            }
+
+        });
+    </script>
+
+</body>
+</html>

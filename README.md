@@ -14,6 +14,10 @@ The project focuses on combining an attractive user interface with practical fro
 
 📂 **GitHub Repository:** https://github.com/Raktima-1102/VYBEE
 
+## 📸 Project Preview
+
+![VYBEE Homepage](screenshots/homepage.png)
+
 ---
 
 ## 📌 Table of Contents
